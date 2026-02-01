@@ -27,3 +27,26 @@ blockchain = [
 # Anthony's KelloggCoin balance is 2650
 
 # 👇👇👇 Your code HERE 👇👇👇
+
+initial_balance = Hash.new(0)
+
+# Loop through each transaction in the blockchain
+blockchain.each do |transaction|
+  from_user = transaction["from_user"]
+  to_user = transaction["to_user"]
+  amount = transaction["amount"]
+
+  # Subtract from the sender (if it's not an ICO)
+  if from_user != nil
+    initial_balance[from_user] -= amount
+  end
+
+  # Add to the recipient
+  initial_balance[to_user] += amount
+end
+
+# Print the results in the requested format
+puts "Ben's KelloggCoin balance is #{initial_balance["ben"]}"
+puts "Brian's KelloggCoin balance is #{initial_balance["brian"]}"
+puts "Evan's KelloggCoin balance is #{initial_balance["evan"]}"
+puts "Anthony's KelloggCoin balance is #{initial_balance["anthony"]}"
